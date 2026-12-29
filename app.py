@@ -30,7 +30,7 @@ st.set_page_config(
 )
 
 # ------------------------------------------------------------------
-# Modern SaaS UI Theme & Styling
+# Modern SaaS UI Theme & Styling (forced crisp light theme)
 # ------------------------------------------------------------------
 st.markdown(
     """
@@ -43,21 +43,28 @@ st.markdown(
 
     /* Main light canvas */
     .stApp {
-        background: linear-gradient(180deg, #F5F7FF 0%, #F8FAFC 45%, #F1F5F9 100%);
-        color: #0F172A;
+        background: linear-gradient(180deg, #F5F7FF 0%, #F8FAFC 45%, #F1F5F9 100%) !important;
+        color: #0F172A !important;
     }
 
-    /* Hide sidebar toggle & default chrome for a clean app layout */
-    [data-testid="stSidebar"], [data-testid="collapsedControl"] {
-        display: none;
+    /* Hide top black Streamlit header/toolbar, sidebar toggle & footer */
+    header[data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    [data-testid="stStatusWidget"],
+    [data-testid="stSidebar"],
+    [data-testid="collapsedControl"] {
+        display: none !important;
+        height: 0 !important;
+        visibility: hidden !important;
     }
     #MainMenu { visibility: hidden; }
     footer { visibility: hidden; }
 
     /* Constrain top padding */
     .block-container {
-        padding-top: 2rem;
-        padding-bottom: 3rem;
+        padding-top: 1.5rem !important;
+        padding-bottom: 3rem !important;
         max-width: 1200px;
     }
 
@@ -66,7 +73,7 @@ st.markdown(
         background: linear-gradient(135deg, #1E1B4B 0%, #3730A3 48%, #0EA5E9 100%);
         border-radius: 20px;
         padding: 2rem 2.25rem;
-        color: #FFFFFF;
+        color: #FFFFFF !important;
         box-shadow: 0 18px 40px -15px rgba(55, 48, 163, 0.35);
         margin-bottom: 1.5rem;
         position: relative;
@@ -76,7 +83,7 @@ st.markdown(
         display: inline-block;
         background: rgba(255, 255, 255, 0.16);
         border: 1px solid rgba(255, 255, 255, 0.28);
-        color: #E0F2FE;
+        color: #E0F2FE !important;
         font-size: 0.78rem;
         font-weight: 600;
         letter-spacing: 0.04em;
@@ -84,17 +91,19 @@ st.markdown(
         border-radius: 999px;
         margin-bottom: 0.75rem;
     }
-    .dp-hero h1 {
-        font-size: 2.35rem;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        margin: 0 0 0.4rem 0;
+    .dp-hero h1,
+    .dp-hero h1 span,
+    .dp-hero .dp-title {
+        font-size: 2.35rem !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.025em !important;
+        margin: 0 0 0.45rem 0 !important;
         color: #FFFFFF !important;
-        line-height: 1.15;
+        line-height: 1.15 !important;
     }
     .dp-hero p {
         font-size: 1.02rem;
-        color: #E2E8F0;
+        color: #E2E8F0 !important;
         margin: 0;
         max-width: 680px;
         line-height: 1.55;
@@ -106,7 +115,7 @@ st.markdown(
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #4338CA;
+        color: #4338CA !important;
         margin-bottom: 0.35rem;
     }
 
@@ -136,39 +145,76 @@ st.markdown(
     .dp-kpi-title {
         font-size: 0.82rem;
         font-weight: 600;
-        color: #64748B;
+        color: #64748B !important;
         margin-bottom: 0.25rem;
     }
     .dp-kpi-value {
         font-size: 1.75rem;
         font-weight: 800;
-        color: #0F172A;
+        color: #0F172A !important;
         letter-spacing: -0.02em;
         line-height: 1.2;
     }
     .dp-kpi-sub {
         font-size: 0.78rem;
         font-weight: 500;
-        color: #64748B;
+        color: #64748B !important;
         margin-top: 0.2rem;
     }
 
-    /* File Uploader Styling */
+    /* File Uploader Styling (fixes dark-mode black Upload button & faint text) */
     [data-testid="stFileUploader"] {
-        background: #FFFFFF;
-        border: 2px dashed #C7D2FE;
-        border-radius: 16px;
-        padding: 1rem 1.25rem;
+        background: #FFFFFF !important;
+        border: 2px dashed #C7D2FE !important;
+        border-radius: 16px !important;
+        padding: 1rem 1.25rem !important;
         box-shadow: 0 4px 16px rgba(79, 70, 229, 0.06);
     }
-    [data-testid="stFileUploader"] section {
-        background: transparent;
-        border: none;
-        padding: 0.25rem 0;
+    [data-testid="stFileUploader"] section,
+    [data-testid="stFileUploaderDropzone"] {
+        background: #FFFFFF !important;
+        border: none !important;
+        padding: 0.25rem 0 !important;
+        color: #0F172A !important;
     }
-    [data-testid="stFileUploader"] label {
+    [data-testid="stFileUploader"] label,
+    [data-testid="stFileUploader"] label p {
         color: #0F172A !important;
         font-weight: 600 !important;
+    }
+    [data-testid="stFileUploader"] small,
+    [data-testid="stFileUploaderDropzoneInstructions"] span,
+    [data-testid="stFileUploaderDropzoneInstructions"] small {
+        color: #475569 !important;
+        font-weight: 500 !important;
+    }
+    [data-testid="stFileUploader"] button,
+    [data-testid="stFileUploaderDropzone"] button {
+        background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%) !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+        padding: 0.45rem 1.1rem !important;
+        box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.35) !important;
+    }
+    [data-testid="stFileUploader"] button span,
+    [data-testid="stFileUploader"] button svg,
+    [data-testid="stFileUploaderDropzone"] button span,
+    [data-testid="stFileUploaderDropzone"] button svg {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
+    }
+    [data-testid="stFileUploader"] button:hover,
+    [data-testid="stFileUploaderDropzone"] button:hover {
+        opacity: 0.92 !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Help tooltip icon visibility */
+    [data-testid="stTooltipIcon"] svg {
+        stroke: #64748B !important;
+        color: #64748B !important;
     }
 
     /* Tabs */
@@ -184,12 +230,13 @@ st.markdown(
         border-radius: 10px;
         padding: 0.55rem 1.1rem;
         font-weight: 600;
-        color: #475569;
+        color: #475569 !important;
         border: none !important;
         background: transparent;
         transition: all 0.15s ease;
     }
-    .stTabs [aria-selected="true"] {
+    .stTabs [aria-selected="true"],
+    .stTabs [aria-selected="true"] p {
         background: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 100%) !important;
         color: #FFFFFF !important;
         box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
@@ -201,14 +248,18 @@ st.markdown(
     /* Primary Buttons */
     div.stButton > button[kind="primary"],
     div.stDownloadButton > button {
-        background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+        background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%) !important;
         color: #FFFFFF !important;
-        border: none;
-        border-radius: 10px;
-        padding: 0.55rem 1.25rem;
-        font-weight: 600;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 0.55rem 1.25rem !important;
+        font-weight: 600 !important;
         box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.35);
         transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    div.stButton > button[kind="primary"] p,
+    div.stDownloadButton > button p {
+        color: #FFFFFF !important;
     }
     div.stButton > button[kind="primary"]:hover,
     div.stDownloadButton > button:hover {
@@ -217,20 +268,17 @@ st.markdown(
         color: #FFFFFF !important;
     }
     div.stButton > button[kind="secondary"] {
-        background: #FFFFFF;
-        color: #334155;
-        border: 1px solid #CBD5E1;
-        border-radius: 10px;
-        font-weight: 600;
+        background: #FFFFFF !important;
+        color: #334155 !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
     }
 
     /* Clean content headings */
-    h2, h3 {
+    .main h2, .main h3, .main h4 {
         color: #0F172A !important;
         letter-spacing: -0.015em;
-    }
-    p, li, label, span {
-        color: #1E293B;
     }
 
     /* Chat input */
@@ -240,7 +288,7 @@ st.markdown(
         background: #FFFFFF;
     }
 
-    /* White cards for dataframes & expanders */
+    /* White cards for dataframes */
     [data-testid="stDataFrame"] {
         background: #FFFFFF;
         border-radius: 12px;
@@ -268,14 +316,14 @@ api_key = resolve_api_key()
 model = DEFAULT_MODEL
 
 # ------------------------------------------------------------------
-# Hero Header
+# Hero Header (inline white color guarantees visibility in all themes)
 # ------------------------------------------------------------------
 st.markdown(
     """
     <div class="dp-hero">
         <div class="dp-hero-badge">AI-Powered Analytics Studio</div>
-        <h1>📊 DataPilot</h1>
-        <p>Turn raw spreadsheets and CSV files into clean datasets, interactive visuals, executive reports, and instant answers — in seconds.</p>
+        <h1 class="dp-title" style="color: #FFFFFF !important;">📊 DataPilot</h1>
+        <p style="color: #E2E8F0 !important;">Turn raw spreadsheets and CSV files into clean datasets, interactive visuals, executive reports, and instant answers — in seconds.</p>
     </div>
     """,
     unsafe_allow_html=True,
