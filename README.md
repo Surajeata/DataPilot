@@ -11,13 +11,7 @@ An end-to-end automated data analyst app built with **Streamlit** and the offici
 - **Ask Your Data (Q&A):** Natural-language questions converted to Python/Pandas/Plotly code, executed safely with a restricted namespace and import guard, and explained in plain language.
 - **Built-in Sample Data:** Includes `sample_data.csv` (with a deliberate missing value in `ORD-1035`) so you can test immediately.
 
-## Important Note About Gemini API Keys & Google AI Plus
 
-Your **Google AI Plus** subscription is for the consumer Gemini app and does **not** include monthly Gemini API credits (monthly API credits are included only with Google AI Pro and Ultra plans).
-
-To run this app:
-1. Go to [Google AI Studio API Keys](https://aistudio.google.com/api-keys) and create a Gemini API key.
-2. You can use Google AI Studio's free tier where available, or link pay-as-you-go Prepay Cloud Billing (usually a $5 minimum deposit) with monthly spend caps.
 
 ## Local Setup
 
