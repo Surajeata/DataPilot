@@ -23,7 +23,7 @@ source .venv/bin/activate      # On Windows: .venv\Scripts\activate
 # 2. Install dependencies
 pip install -r requirements.txt
 
-# 3. Configure your API key (optional — you can also paste it in the sidebar)
+# 3. Configure your API key 
 cp .env.example .env
 # Edit .env and set GEMINI_API_KEY=your_actual_key
 
